@@ -8,7 +8,7 @@
   <parent>
     <groupId>org.codeprimate.build</groupId>
     <artifactId>maven-build</artifactId>
-    <version>3.1.0</version>
+    <version>4.0.0</version>
   </parent>
 
   <groupId>org.codeprimate</groupId>
@@ -176,40 +176,22 @@
 
   <profiles>
     <profile>
+      <id>java27</id>
+      <activation>
+        <jdk>[27,)</jdk>
+      </activation>
+      <properties>
+        <java.version>27</java.version>
+        <maven.compiler.release>${java.version}</maven.compiler.release>
+      </properties>
+    </profile>
+    <profile>
       <id>java25</id>
       <activation>
-        <jdk>[25,26)</jdk>
+        <jdk>[25,27)</jdk>
       </activation>
       <properties>
         <java.version>25</java.version>
-        <maven.compiler.release>${java.version}</maven.compiler.release>
-      </properties>
-      <build>
-        <plugins>
-          <plugin>
-            <groupId>org.apache.maven.plugins</groupId>
-            <artifactId>maven-compiler-plugin</artifactId>
-            <version>${maven-compiler-plugin.version}</version>
-            <configuration>
-              <annotationProcessorPaths>
-                <path>
-                  <groupId>org.projectlombok</groupId>
-                  <artifactId>lombok</artifactId>
-                  <version>${lombok.version}</version>
-                </path>
-              </annotationProcessorPaths>
-            </configuration>
-          </plugin>
-        </plugins>
-      </build>
-    </profile>
-    <profile>
-      <id>java21</id>
-      <activation>
-        <jdk>[21,25)</jdk>
-      </activation>
-      <properties>
-        <java.version>21</java.version>
         <maven.compiler.release>${java.version}</maven.compiler.release>
       </properties>
     </profile>
